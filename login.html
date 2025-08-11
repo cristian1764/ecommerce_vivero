@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivero Azalea - Acceso</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .form-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .form-container {
+            max-width: 400px;
+            width: 100%;
+        }
+        .image-section {
+            flex: 1.5;
+            background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=2573&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .form-container h2 {
+            font-weight: 700;
+        }
+        .form-control {
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+        }
+        .btn-primary {
+            background-color: #1a2e22;
+            border-color: #1a2e22;
+            border-radius: 50px;
+            padding: 0.75rem;
+            font-weight: 600;
+        }
+        .btn-outline-secondary {
+            border-radius: 50px;
+            padding: 0.75rem;
+        }
+        .form-check-label, .forgot-password {
+            font-size: 0.9rem;
+        }
+        #register-form {
+            display: none; /* Oculto por defecto */
+        }
+        .form-alert {
+            display: none;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-section">
+            <div class="form-container">
+                <div class="text-center mb-4">
+                    <i class="bi bi-tree-fill fs-1" style="color: #1a2e22;"></i>
+                    <h1 class="h5">Vivero Azalea</h1>
+                </div>
+
+                <!-- Formulario de Login -->
+                <div id="login-form">
+                    <h2>¡Bienvenido de nuevo!</h2>
+                    <p class="text-muted">Ingresa con tus credenciales.</p>
+                    <form id="form-login-data">
+                        <div class="mb-3">
+                            <label for="login-email" class="form-label">Correo</label>
+                            <input type="email" class="form-control" id="login-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login-password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Iniciar Sesión</button>
+                        <div class="alert alert-danger form-alert" id="login-alert" role="alert"></div>
+                    </form>
+                    <p class="text-center mt-3 text-muted">¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+                </div>
+
+                <!-- Formulario de Registro -->
+                <div id="register-form">
+                    <h2>Crea tu cuenta</h2>
+                    <p class="text-muted">Es rápido y fácil.</p>
+                    <form id="form-register-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="register-nombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="register-nombre" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="register-apellido" class="form-label">Apellido</label>
+                                <input type="text" class="form-control" id="register-apellido" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-email" class="form-label">Correo</label>
+                            <input type="email" class="form-control" id="register-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="register-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Registrarse</button>
+                        <div class="alert form-alert" id="register-alert" role="alert"></div>
+                    </form>
+                    <p class="text-center mt-3 text-muted">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia Sesión</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="image-section d-none d-md-block"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginFormContainer = document.getElementById('login-form');
+            const registerFormContainer = document.getElementById('register-form');
+            const showRegisterLink = document.getElementById('show-register');
+            const showLoginLink = document.getElementById('show-login');
+
+            const formLogin = document.getElementById('form-login-data');
+            const formRegister = document.getElementById('form-register-data');
+            const loginAlert = document.getElementById('login-alert');
+            const registerAlert = document.getElementById('register-alert');
+
+            const API_URL = 'api/'; // Ruta a tu carpeta de API
+
+            // --- Lógica para alternar formularios ---
+            showRegisterLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginFormContainer.style.display = 'none';
+                registerFormContainer.style.display = 'block';
+            });
+
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                registerFormContainer.style.display = 'none';
+                loginFormContainer.style.display = 'block';
+            });
+
+            // --- Lógica de Registro ---
+            formRegister.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showAlert(registerAlert); // Ocultar alerta previa
+
+                const data = {
+                    nombre: document.getElementById('register-nombre').value,
+                    apellido: document.getElementById('register-apellido').value,
+                    email: document.getElementById('register-email').value,
+                    password: document.getElementById('register-password').value,
+                };
+
+                try {
+                    const response = await fetch(`${API_URL}registro.php`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await response.json();
+
+                    if(response.ok) {
+                        showAlert(registerAlert, result.success, 'success');
+                        setTimeout(() => showLoginLink.click(), 2000); // Cambiar a login después de 2s
+                    } else {
+                        throw new Error(result.error);
+                    }
+                } catch (error) {
+                    showAlert(registerAlert, error.message, 'danger');
+                }
+            });
+
+            // --- Lógica de Login ---
+            formLogin.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showAlert(loginAlert); // Ocultar alerta previa
+
+                const data = {
+                    email: document.getElementById('login-email').value,
+                    password: document.getElementById('login-password').value,
+                };
+
+                try {
+                    const response = await fetch(`${API_URL}login.php`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await response.json();
+
+                    if(response.ok) {
+                        // ¡Éxito! Redirigir a la página principal
+                        window.location.href = 'index.html';
+                    } else {
+                        throw new Error(result.error);
+                    }
+                } catch (error) {
+                    showAlert(loginAlert, error.message, 'danger');
+                }
+            });
+            
+            function showAlert(element, message = '', type = 'danger') {
+                element.textContent = message;
+                element.className = `alert alert-${type} form-alert`;
+                element.style.display = message ? 'block' : 'none';
+            }
+        });
+    </script>
+</body>
+</html>

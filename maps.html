@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Análisis de Negocios</title>
+    <style>
+        /* --- Estilos Generales --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #1e3a56;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* --- Contenedor Principal Unificado --- */
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 900px; /* Ancho máximo para el contenedor unificado */
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+        
+        /* --- Contenedor de cada Análisis --- */
+        .analysis-wrapper {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: #1e3a56;
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e0e6ed;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* --- Gráfico de Punto de Equilibrio --- */
+        .graph {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-left: 2px solid #b0bec5;
+            border-bottom: 2px solid #b0bec5;
+        }
+
+        .axis-label {
+            position: absolute;
+            font-size: 0.8rem;
+            color: #546e7a;
+            font-weight: 500;
+        }
+
+        .y-label { transform: rotate(-90deg); left: -45px; bottom: 45%; }
+        .x-label { bottom: -35px; left: 45%; }
+
+        .line {
+            position: absolute;
+            height: 3px;
+            transform-origin: 0 0;
+        }
+
+        .point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            border: 2px solid white;
+            z-index: 10;
+        }
+
+        .point-label {
+            position: absolute;
+            background-color: rgba(0,0,0,0.75);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            transform: translate(-50%, -130%);
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .point:hover .point-label { opacity: 1; }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .legend-item { display: flex; align-items: center; font-size: 0.9rem; }
+        .legend-color { width: 18px; height: 18px; margin-right: 8px; border-radius: 4px; }
+
+        /* --- Gráfico de Margen de Seguridad (Ejercicio 1) --- */
+        .safety-margin-chart {
+            padding: 1rem 0;
+        }
+        .bar {
+            display: flex;
+            height: 50px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #e0e0e0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .bar-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: width 0.5s ease-out;
+            white-space: nowrap;
+        }
+        .breakeven-bar { background-color: #ff8f00; /* Naranja */ }
+        .margin-bar { background-color: #2e7d32; /* Verde Oscuro */ }
+        
+        .summary {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: #455a64;
+        }
+
+        /* --- Colores y Posiciones Específicas --- */
+        .fixed-costs { background-color: #f9a825; }
+        .total-costs { background-color: #e53935; }
+        .total-revenue { background-color: #43a047; }
+        .bep { background-color: #1e88e5; }
+        
+        /* Escenario 1 Costos (Joyas) */
+        .costs-scenario1 { background-color: #d81b60; /* Rosa */ }
+        /* Escenario 2 Costos (Joyas) */
+        .costs-scenario2 { background-color: #5e35b1; /* Morado */ }
+        /* Nuevo Punto de Equilibrio (Joyas) */
+        .bep-new { background-color: #fb8c00; /* Naranja Oscuro */ }
+
+
+        #graph-camisetas .fixed-costs   { width: 100%; bottom: 33.3%; left: 0; }
+        #graph-camisetas .total-revenue { width: 111.8%; transform: rotate(-45deg); bottom: 0; left: 0; }
+        #graph-camisetas .total-costs   { width: 101.4%; transform: rotate(-18.4deg); bottom: 33.3%; left: 0; }
+        #graph-camisetas .bep           { bottom: 50%; left: 50%; }
+
+        #graph-joyas .total-revenue     { width: 107.7%; transform: rotate(-33.7deg); bottom: 0; left: 0; }
+        #graph-joyas .total-costs       { width: 103.1%; transform: rotate(-18.4deg); bottom: 33.3%; left: 0; }
+        #graph-joyas .costs-scenario1   { width: 103.1%; transform: rotate(-18.4deg); bottom: 41.7%; left: 0; }
+        #graph-joyas .costs-scenario2   { width: 104.4%; transform: rotate(-21.8deg); bottom: 33.3%; left: 0; }
+        #graph-joyas .bep               { bottom: 66.7%; left: 66.7%; }
+        #graph-joyas .bep-new           { bottom: 83.3%; left: 83.3%; }
+
+    </style>
+</head>
+<body>
+
+    <h1>Panel de Análisis de Negocios</h1>
+
+    <div class="container">
+        
+        <!-- Ejercicio 1: Margen de Seguridad -->
+        <div class="analysis-wrapper">
+            <h2>Ejercicio 1: Negocio de Quesos</h2>
+            <div class="safety-margin-chart">
+                <div class="bar">
+                    <div class="bar-segment breakeven-bar" style="width: 37.97%;">
+                        <span>PE: $15,000</span>
+                    </div>
+                    <div class="bar-segment margin-bar" style="width: 62.03%;">
+                        <span>Margen: $24,500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="summary">
+                <p>Tus ventas totales de <strong>$39,500</strong> superan tu punto de equilibrio. <br>El margen de seguridad es del <strong>62.03%</strong>.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 2: Punto de Equilibrio -->
+        <div class="analysis-wrapper">
+            <h2>Ejercicio 2: Negocio de Camisetas</h2>
+            <div id="graph-camisetas" class="graph">
+                <div class="axis-label y-label">Valor ($)</div>
+                <div class="axis-label x-label">Unidades Vendidas</div>
+                <div class="line fixed-costs"></div>
+                <div class="line total-revenue"></div>
+                <div class="line total-costs"></div>
+                <div class="point bep">
+                    <div class="point-label">PE: 200 Unidades / $3,000</div>
+                </div>
+            </div>
+             <div class="legend">
+                <div class="legend-item"><div class="legend-color" style="background-color:#f9a825;"></div>Costos Fijos</div>
+                <div class="legend-item"><div class="legend-color" style="background-color:#43a047;"></div>Ingresos</div>
+                <div class="legend-item"><div class="legend-color" style="background-color:#e53935;"></div>Costos Totales</div>
+             </div>
+        </div>
+
+        <!-- Ejercicio 3: Análisis de Escenarios -->
+        <div class="analysis-wrapper">
+            <h2>Ejercicio 3: Negocio de Joyas</h2>
+            <div id="graph-joyas" class="graph">
+                <div class="axis-label y-label">Valor ($)</div>
+                <div class="axis-label x-label">Unidades Vendidas</div>
+                <!-- Lineas -->
+                <div class="line total-revenue"></div>
+                <div class="line total-costs" style="opacity: 0.5;"></div>
+                <div class="line costs-scenario1"></div>
+                <div class="line costs-scenario2"></div>
+                <!-- Puntos -->
+                <div class="point bep" style="opacity: 0.5;">
+                    <div class="point-label">PE Inicial: 200 Unidades</div>
+                </div>
+                <div class="point bep-new">
+                    <div class="point-label">Nuevo PE: 250 Unidades / $5,000</div>
+                </div>
+            </div>
+             <div class="legend">
+                <div class="legend-item"><div class="legend-color" style="background-color:#43a047;"></div>Ingresos</div>
+                <div class="legend-item"><div class="legend-color" style="background-color:#e53935; opacity: 0.5;"></div>Costos (Inicial)</div>
+                <div class="legend-item"><div class="legend-color" style="background-color:#d81b60;"></div>Costos (Esc. 1)</div>
+                <div class="legend-item"><div class="legend-color" style="background-color:#5e35b1;"></div>Costos (Esc. 2)</div>
+             </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivero Azalea - Inicio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+      <!-- BARRA DE NAVEGACIÓN FLOTANTE (VERSIÓN FINAL ESTANDARIZADA) -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-pilled">
+    <!-- Contenido normal de la navbar -->
+    <div class="container-fluid navbar-content">
+        <a class="navbar-brand text-white" href="index.html"><i class="bi bi-tree-fill me-2"></i>Vivero Azalea</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="productos.html" id="navbarDropdownCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categorías</a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownCategories" id="categories-dropdown"></ul>
+                </li>
+            </ul>
+            <ul class="navbar-nav nav-icons flex-row align-items-center">
+                 <li class="nav-item"><a class="nav-link" href="#" title="Buscar" id="search-toggle-button"><i class="bi bi-search fs-5"></i></a></li>
+              
+                <li class="nav-item">
+                    <a class="nav-link position-relative" href="carrito.html" title="Carrito">
+                        <i class="bi bi-bag fs-5"></i>
+                        <span class="cart-counter"></span>
+                    </a>
+                </li>
+                <li class="nav-item" id="user-session-element"><a class="nav-link" href="login.html" title="Perfil"><i class="bi bi-person fs-5"></i></a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- Formulario de búsqueda (oculto por defecto) -->
+    <form class="navbar-search-form" role="search">
+        <input class="form-control" type="search" placeholder="Buscar productos..." aria-label="Search" id="navbar-search-input">
+        <button class="btn btn-close-search" type="button" id="search-close-button"><i class="bi bi-x-lg"></i></button>
+    </form>
+</nav>
+
+
+
+    <div class="main-container">
+        <!-- SECCIÓN HERO -->
+        <header class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Columna Izquierda: Texto y Botones -->
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <h1>Como cuidar las nochebuenas</h1>
+                        <p class="lead">Si te interesa saber como tener un buen cuidado para tus nochebuenas, ingresa al video o ve los comentarios de la demás comunidad.</p>
+                        <div>
+                            
+                            <a href="https://youtu.be/n2WaRv8_eH4" class="btn btn-video ms-2"  target="_blank"><i class="bi bi-play-circle me-2"></i>como cuida...</a>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Tarjeta de Producto -->
+                    <div class="col-lg-6">
+                        <div id="hero-product-card" class="product-card">
+                            <!-- El producto principal se inyectará aquí por JavaScript -->
+                             <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECCIÓN MÁS BUSCADOS -->
+        <section class="most-wanted-section">
+            <div class="container">
+                <h2 class="section-title line">Mas buscados</h2>
+                <div class="row" id="most-wanted-grid">
+                    <!-- Los productos más buscados se inyectarán aquí por JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN CARRUSEL INFORMATIVO -->
+        <section class="info-section">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title bracketed">sabias que...</h2>
+                </div>
+                
+                <div id="infoCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
+                    <div class="carousel-inner" id="info-carousel-inner">
+                        <!-- Slide 1: Dalias -->
+                        <div class="carousel-item active">
+                            <div class="info-card">
+                                <div class="row align-items-center">
+                                    <div class="col-md-5 text-center">
+                                        <img src="https://res.cloudinary.com/dcdkljlnb/image/upload/v1754187834/Dalias_ulirlo.jpg" alt="Dalias">
+                                    </div>
+                                    <div class="col-md-7">
+                                        <h3>Dalias</h3>
+                                        <p>¿Sabías que las dalias fueron consideradas un alimento antes que una flor ornamental? 🌿 Originarias de México, los antiguos aztecas cultivaban las dalias no solo por su belleza, sino también por sus raíces tuberosas comestibles. Incluso hoy, algunos chefs las están redescubriendo como ingrediente gourmet. ¡Una flor hermosa con historia y sabor!</p>
+                                        <a href="https://www.gob.mx/snics/articulos/dalia-la-flor-nacional-de-mexico" class="btn btn-outline-light mt-3">Explorar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2: Orquídeas -->
+                        <div class="carousel-item">
+                            <div class="info-card">
+                                <div class="row align-items-center">
+                                    <div class="col-md-5 text-center">
+                                        <img src="https://res.cloudinary.com/dcdkljlnb/image/upload/v1754187963/orquideas_hk1tsn.jpg" alt="Orquídeas">
+                                    </div>
+                                    <div class="col-md-7">
+                                        <h3>Orquídeas</h3>
+                                        <p>Las orquídeas no necesitan tierra para crecer. Son plantas epífitas, lo que significa que en la naturaleza crecen sobre otras plantas, como los árboles, usando sus raíces para anclarse. Absorben la humedad y los nutrientes del aire y la lluvia, lo que las hace perfectas para tener en macetas con cortezas especiales en lugar de tierra común.</p>
+                                        <a href="https://veryplants.com/es/blogs/news/do-orchids-need-soil-understanding-what-they-really-need" class="btn btn-outline-light mt-3">Explorar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#infoCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#infoCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+       <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="footer-brand"><i class="bi bi-tree-fill me-2"></i>Vivero Azalea.</h5>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-5 col-md-6">
+                    <h5>Para Cada Actualización.</h5>
+                    <form class="subscription-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Ingresa tu Email">
+                            <button class="btn" type="button">Subscribir</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vivero Azalea. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JS Bundle (Necesario para el dropdown y el carrusel) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scripts de la aplicación -->
+    <script src="scripts.js?v=1.3" defer></script>
+</body>
+</html>
